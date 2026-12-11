@@ -11,6 +11,7 @@ playwright-report/
 !.env.example
 reports/*
 !reports/.gitkeep
+!reports/rag/
 *.log
 .DS_Store
 .idea/
