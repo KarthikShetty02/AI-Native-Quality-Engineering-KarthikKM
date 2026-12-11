@@ -14,7 +14,11 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install --upgrade pip
       - run: pip install -r requirements.txt
-      - run: pytest tests/unit tests/api -q --junitxml=reports/junit.xml
+      - name: Run tests
+        run: |
+          python mock_app/server.py &
+          sleep 2
+          pytest tests/unit tests/data tests/integration tests/api -q --junitxml=reports/junit.xml
       - run: python scripts/check_secrets.py
       - run: python scripts/check_evidence.py reports/junit.xml
       - uses: actions/upload-artifact@v4
