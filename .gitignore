@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.playwright/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+reports/*
+!reports/.gitkeep
+*.log
+.DS_Store
+.idea/
+.vscode/

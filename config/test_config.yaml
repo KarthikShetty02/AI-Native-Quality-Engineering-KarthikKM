@@ -1,0 +1,9 @@
+app:
+  base_url: http://127.0.0.1:8000
+timeouts:
+  request_seconds: 10
+  browser_seconds: 15
+evidence:
+  directory: reports
+data:
+  mode: synthetic
