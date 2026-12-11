@@ -19,16 +19,28 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 python -m playwright install chromium
 
-# Start the synthetic demo service in terminal 1
-python mock_app/server.py
-
-# Run checks in terminal 2
-pytest tests/unit tests/api -q
-pytest tests/ui -q
+# Run everything (the mock app starts automatically during tests)
+pytest tests -v
+python -m rag.evaluate
 python scripts/run_quality_checks.py
+
+# Optional: open the demo app yourself at http://127.0.0.1:8000
+python mock_app/server.py
 ```
 
-The demo service uses synthetic records and is not connected to any real system.
+The demo app (a Member Lookup page plus a JSON API) uses synthetic records only and is not connected to any real system.
+
+## What is tested
+| Layer | Location | What it covers |
+|---|---|---|
+| Unit | `tests/unit` | Data-quality helpers, RAG retriever and RAG evaluation logic |
+| Data | `tests/data` | Synthetic fixture completeness and uniqueness |
+| Integration | `tests/integration` | Mabl adapter contract (credentials required) |
+| API | `tests/api` | Health check, member contract, safe 404 error |
+| UI | `tests/ui` | 7 Playwright tests for the Member Lookup page (see `docs/ui-test-report.md`) |
+| RAG | `rag/evaluate.py` | Retrieval quality on 19 questions with release-gate thresholds (see `docs/rag-evaluation.md`) |
+
+Latest RAG evaluation results are committed in `reports/rag/`.
 
 ## Repository map
 
@@ -38,7 +50,7 @@ The demo service uses synthetic records and is not connected to any real system.
 config/                  Environment-independent test configuration
 docs/                    Architecture, strategy, runbooks and integration notes
 mock_app/                Synthetic local application/API for safe demonstrations
-rag/                     Small deterministic retrieval/evaluation starter
+rag/                     Keyword retriever, knowledge base, evaluation dataset and scorer
 scripts/                 Quality gates, evidence and secret scanning
 src/                     Reusable framework code and adapters
 tests/
@@ -47,7 +59,7 @@ tests/
   integration/           Cross-component tests
   ui/                    Playwright browser tests
   unit/                  Framework unit tests
-reports/                 Generated test evidence (kept empty in Git)
+reports/                 Generated test evidence (only reports/rag is committed)
 ```
 
 ## Mabl integration
@@ -59,11 +71,12 @@ reports/                 Generated test evidence (kept empty in Git)
 ```bash
 pytest tests/unit -q
 pytest tests/api -q
-pytest tests/ui -q --tracing=retain-on-failure --screenshot=only-on-failure
+pytest tests/ui -q --tracing=retain-on-failure --screenshot=only-on-failure --output=reports/playwright
 pytest tests -q --junitxml=reports/junit.xml
 python scripts/check_secrets.py
 python scripts/check_evidence.py reports/junit.xml
-python -m rag.cli "What data is safe to use in this demo?"
+python -m rag.evaluate
+python -m rag.cli "Which locators should Playwright UI tests use?"
 ```
 
 ## Environment variables
