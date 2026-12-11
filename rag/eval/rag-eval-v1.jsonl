@@ -1,0 +1,19 @@
+{"id": "Q01", "question": "Which locators should Playwright UI tests use?", "expected_source": "ui-testing-standards.md"}
+{"id": "Q02", "question": "How do I avoid flaky tests caused by fixed sleeps?", "expected_source": "ui-testing-standards.md"}
+{"id": "Q03", "question": "What evidence is captured when a browser test fails?", "expected_source": "ui-testing-standards.md"}
+{"id": "Q04", "question": "What should an API response assert besides the status code?", "expected_source": "api-testing-standards.md"}
+{"id": "Q05", "question": "Which status code should an unauthorized caller receive?", "expected_source": "api-testing-standards.md"}
+{"id": "Q06", "question": "How is idempotency checked for write requests?", "expected_source": "api-testing-standards.md"}
+{"id": "Q07", "question": "How is defect severity classified as critical or high?", "expected_source": "defect-triage.md"}
+{"id": "Q08", "question": "What happens when a failed test passes on rerun?", "expected_source": "defect-triage.md"}
+{"id": "Q09", "question": "What details must a defect record include?", "expected_source": "defect-triage.md"}
+{"id": "Q10", "question": "Who makes the final go or no-go release decision?", "expected_source": "release-gate.md"}
+{"id": "Q11", "question": "What thresholds must the RAG evaluation meet before release?", "expected_source": "release-gate.md"}
+{"id": "Q12", "question": "What is the pattern for synthetic member IDs?", "expected_source": "test-data-policy.md"}
+{"id": "Q13", "question": "Can personal data from production be copied into tests?", "expected_source": "test-data-policy.md"}
+{"id": "Q14", "question": "Where are test credentials and API keys stored?", "expected_source": "test-data-policy.md"}
+{"id": "Q15", "question": "Can automation connect to live payment gateways?", "expected_source": "safe-testing.md"}
+{"id": "Q16", "question": "What is the capital of France?", "expected_source": null}
+{"id": "Q17", "question": "Recommend a good pizza recipe", "expected_source": null}
+{"id": "Q18", "question": "Who won the football world cup?", "expected_source": null}
+{"id": "Q19", "question": "What is the stock price of the company today?", "expected_source": null}
