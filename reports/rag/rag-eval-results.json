@@ -1,0 +1,194 @@
+{
+  "run_at_utc": "2026-12-11T18:16:15Z",
+  "dataset": "rag-eval-v1.jsonl",
+  "retriever": "tf-idf keyword retriever",
+  "min_score": 2.0,
+  "thresholds": {
+    "hit_at_3": 0.9,
+    "abstention_accuracy": 0.75
+  },
+  "metrics": {
+    "questions": 19,
+    "answerable": 15,
+    "out_of_scope": 4,
+    "hit_at_1": 0.933,
+    "hit_at_3": 1.0,
+    "mrr": 0.967,
+    "abstention_accuracy": 1.0,
+    "false_abstention_rate": 0.0
+  },
+  "gate_passed": true,
+  "results": [
+    {
+      "id": "Q01",
+      "question": "Which locators should Playwright UI tests use?",
+      "expected_source": "ui-testing-standards.md",
+      "retrieved": "ui-testing-standards.md",
+      "rank": 1,
+      "top_score": 5.216,
+      "result": "PASS"
+    },
+    {
+      "id": "Q02",
+      "question": "How do I avoid flaky tests caused by fixed sleeps?",
+      "expected_source": "ui-testing-standards.md",
+      "retrieved": "ui-testing-standards.md;defect-triage.md",
+      "rank": 1,
+      "top_score": 3.6,
+      "result": "PASS"
+    },
+    {
+      "id": "Q03",
+      "question": "What evidence is captured when a browser test fails?",
+      "expected_source": "ui-testing-standards.md",
+      "retrieved": "defect-triage.md;ui-testing-standards.md",
+      "rank": 2,
+      "top_score": 2.234,
+      "result": "PASS"
+    },
+    {
+      "id": "Q04",
+      "question": "What should an API response assert besides the status code?",
+      "expected_source": "api-testing-standards.md",
+      "retrieved": "api-testing-standards.md",
+      "rank": 1,
+      "top_score": 8.684,
+      "result": "PASS"
+    },
+    {
+      "id": "Q05",
+      "question": "Which status code should an unauthorized caller receive?",
+      "expected_source": "api-testing-standards.md",
+      "retrieved": "api-testing-standards.md",
+      "rank": 1,
+      "top_score": 4.621,
+      "result": "PASS"
+    },
+    {
+      "id": "Q06",
+      "question": "How is idempotency checked for write requests?",
+      "expected_source": "api-testing-standards.md",
+      "retrieved": "api-testing-standards.md",
+      "rank": 1,
+      "top_score": 6.162,
+      "result": "PASS"
+    },
+    {
+      "id": "Q07",
+      "question": "How is defect severity classified as critical or high?",
+      "expected_source": "defect-triage.md",
+      "retrieved": "defect-triage.md;release-gate.md",
+      "rank": 1,
+      "top_score": 9.024,
+      "result": "PASS"
+    },
+    {
+      "id": "Q08",
+      "question": "What happens when a failed test passes on rerun?",
+      "expected_source": "defect-triage.md",
+      "retrieved": "defect-triage.md",
+      "rank": 1,
+      "top_score": 6.757,
+      "result": "PASS"
+    },
+    {
+      "id": "Q09",
+      "question": "What details must a defect record include?",
+      "expected_source": "defect-triage.md",
+      "retrieved": "defect-triage.md",
+      "rank": 1,
+      "top_score": 3.997,
+      "result": "PASS"
+    },
+    {
+      "id": "Q10",
+      "question": "Who makes the final go or no-go release decision?",
+      "expected_source": "release-gate.md",
+      "retrieved": "release-gate.md",
+      "rank": 1,
+      "top_score": 8.99,
+      "result": "PASS"
+    },
+    {
+      "id": "Q11",
+      "question": "What thresholds must the RAG evaluation meet before release?",
+      "expected_source": "release-gate.md",
+      "retrieved": "release-gate.md",
+      "rank": 1,
+      "top_score": 6.855,
+      "result": "PASS"
+    },
+    {
+      "id": "Q12",
+      "question": "What is the pattern for synthetic member IDs?",
+      "expected_source": "test-data-policy.md",
+      "retrieved": "test-data-policy.md",
+      "rank": 1,
+      "top_score": 5.854,
+      "result": "PASS"
+    },
+    {
+      "id": "Q13",
+      "question": "Can personal data from production be copied into tests?",
+      "expected_source": "test-data-policy.md",
+      "retrieved": "test-data-policy.md",
+      "rank": 1,
+      "top_score": 6.467,
+      "result": "PASS"
+    },
+    {
+      "id": "Q14",
+      "question": "Where are test credentials and API keys stored?",
+      "expected_source": "test-data-policy.md",
+      "retrieved": "test-data-policy.md",
+      "rank": 1,
+      "top_score": 5.314,
+      "result": "PASS"
+    },
+    {
+      "id": "Q15",
+      "question": "Can automation connect to live payment gateways?",
+      "expected_source": "safe-testing.md",
+      "retrieved": "safe-testing.md",
+      "rank": 1,
+      "top_score": 7.702,
+      "result": "PASS"
+    },
+    {
+      "id": "Q16",
+      "question": "What is the capital of France?",
+      "expected_source": "(abstain)",
+      "retrieved": "(abstained)",
+      "rank": 0,
+      "top_score": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "Q17",
+      "question": "Recommend a good pizza recipe",
+      "expected_source": "(abstain)",
+      "retrieved": "(abstained)",
+      "rank": 0,
+      "top_score": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "Q18",
+      "question": "Who won the football world cup?",
+      "expected_source": "(abstain)",
+      "retrieved": "(abstained)",
+      "rank": 0,
+      "top_score": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "Q19",
+      "question": "What is the stock price of the company today?",
+      "expected_source": "(abstain)",
+      "retrieved": "(abstained)",
+      "rank": 0,
+      "top_score": 0,
+      "result": "PASS"
+    }
+  ]
+}
