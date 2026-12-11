@@ -3,7 +3,7 @@ import re
 import sys
 
 PATTERNS = [
-    re.compile(r"(?i)(api[_-]?key|secret|password|token)\s*[:=]\s*['\"]?[^\s'\"]{8,}"),
+    re.compile(r"(?i)(api[_-]?key|secret|password|token)\s*[:=]\s*(?!os\.(getenv|environ))['\"]?[^\s'\"]{8,}"),
     re.compile(r"-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----"),
 ]
 SKIP = {".git", ".venv", "__pycache__", "reports"}
