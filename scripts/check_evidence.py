@@ -11,9 +11,11 @@ def main():
         print(f"Evidence file missing: {path}")
         return 1
     root = ET.parse(path).getroot()
-    tests = int(root.attrib.get("tests", "0"))
-    failures = int(root.attrib.get("failures", "0"))
-    errors = int(root.attrib.get("errors", "0"))
+    # pytest writes <testsuites> as the root with the counts on each <testsuite> child.
+    suites = [root] if root.tag == "testsuite" else root.findall("testsuite")
+    tests = sum(int(s.attrib.get("tests", "0")) for s in suites)
+    failures = sum(int(s.attrib.get("failures", "0")) for s in suites)
+    errors = sum(int(s.attrib.get("errors", "0")) for s in suites)
     print(f"tests={tests}, failures={failures}, errors={errors}")
     return 0 if tests > 0 and failures == 0 and errors == 0 else 1
 
